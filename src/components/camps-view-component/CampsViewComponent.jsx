@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import styles from "./camps_view.module.css";
 /* --api's-- */
-import useCampsViewData from "../../api/camps_view_api.jsx";
+//import useCampsViewData from "../../api/camps_view_api.jsx";
 
 export default function CampsViewComponent() {
     const { data: campsViewData } = useCampsViewData();

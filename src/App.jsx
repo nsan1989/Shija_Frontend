@@ -13,7 +13,12 @@ import AwardsPage from './pages/awards-page/AwardsPage';
 import DoctorPage from './pages/doctor-page/DoctorPage';
 import ProfilePage from './pages/profile-page/ProfilePage';
 import MediaPage from './pages/media-page/MediaPage';
-import DirectorsPage from './pages/directors-page/DirectorsPage';
+import ChairmanPage from './pages/management-page/ChairmanPage';
+import CeoPage from './pages/management-page/CeoPage';
+import MedicalDirectorPage from './pages/management-page/MedicalDirectorPage';
+import HumanResourceDirectorPage from './pages/management-page/HumanResourceDirectorPage';
+import ExecutiveDirectorPage from './pages/management-page/ExecutiveDirectorPage';
+import GeneralManagerPage from './pages/management-page/GeneralManagerPage';
 import DiseasesAndConditionsPage from './pages/diseasesandconditions-page/DiseasesAndConditionsPage';
 import DiseasesDetailsPage from './pages/diseases-details-page/DiseasesDetailsPage';
 import CentresOfExcellencePage from './pages/centresofexcellence-page/CentresOfExcellencePage';
@@ -24,6 +29,8 @@ import PrivacyAndPolicyPage from './pages/privacy&policy-page/PrivacyAndPolicyPa
 import RefundAndCancellationPage from './pages/refund&cancellation-page/RefundAndCancellationPage';
 import TreatmentPage from './pages/treatment-page/TreatmentPage';
 import TechnologyPage from './pages/technology-page/TechnologyPage';
+import HealthCheckPage from './pages/health-check-page/HealthCheckPage';
+import DownloadsPage from './pages/downloads_page/DownloadsPage';
 import CareerPage from './pages/career-page/CareerPage';
 import CareerListPage from './pages/career-page/CareerListPage';
 import ApplicationPage from './pages/career-page/ApplicationPage';
@@ -86,7 +93,12 @@ function AppRoutes() {
         <Route path="/doctors-page" element={<DoctorPage />} />
         <Route path="/media-page" element={<MediaPage />} />
         <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/directors" element={<DirectorsPage />} />
+        <Route path="/management/dr-palin-khundongbam-founder-chairman" element={<ChairmanPage />} />
+        <Route path="/management/dr-bonney-khundongbam-ceo" element={<CeoPage />} />
+        <Route path="/management/dr-jugindra-sorokhaibam-director-medical-services" element={<MedicalDirectorPage />} />
+        <Route path="/management/gayatri-maibam-director-human-resources" element={<HumanResourceDirectorPage />} />
+        <Route path="/management/suresh-thokchom-director-executive-director" element={<ExecutiveDirectorPage />} />
+        <Route path="/management/santosh-shekhar-general-manager" element={<GeneralManagerPage />} />
         <Route path="/diseases-and-conditions" element={<DiseasesAndConditionsPage />} />
         <Route path="/disease-details/:diseaseId" element={<DiseasesDetailsPage />} />
         <Route path="/centres_of_excellence" element={<CentresOfExcellencePage />} />
@@ -97,6 +109,8 @@ function AppRoutes() {
         <Route path="/refund_and_cancellations" element={<RefundAndCancellationPage />} />
         <Route path="/treatment" element={<TreatmentPage />} />
         <Route path="/technology" element={<TechnologyPage />} />
+        <Route path="/health-check" element={<HealthCheckPage />} />
+        <Route path="/downloads" element={<DownloadsPage />} />
         <Route path="/careers" element={<CareerPage />} />
         <Route path="/careers/openings" element={<CareerListPage />} />
         <Route path="/careers/openings/application" element={<ApplicationPage />} />

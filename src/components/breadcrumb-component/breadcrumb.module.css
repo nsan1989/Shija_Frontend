@@ -1,10 +1,10 @@
-@import "../../index.css";
+@import "../../styles/variable.css";
 
 
 .breadcrumb {
-    --bs-breadcrumb-divider-color: var(--color-tertiary);
+    --bs-breadcrumb-divider-color: var(--color-primary);
     --bs-breadcrumb-item-color: var(--color-tertiary);
-    --bs-breadcrumb-item-active-color: var(--color-tertiary);
+    --bs-breadcrumb-item-active-color: var(--color-secondary);
 }
 
 .breadcrumbItemStyle {

@@ -1,0 +1,5 @@
+@import "../../styles/variable.css";
+
+.pageWrapperStyle {
+    padding: clamp(4.5rem, 9vw, 7rem) 0 4rem;
+}

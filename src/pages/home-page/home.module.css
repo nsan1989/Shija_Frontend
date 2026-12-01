@@ -1,4 +1,4 @@
-@import "../../index.css";
+@import "../../styles/variable.css";
 
 /* serach component style */
 .searchComponentStyle {
@@ -709,15 +709,61 @@
     background: rgba(107, 29, 31, 0.1);
 }
 
-.callbackTitleStyles h3 {
-    color: var(--text-primary);
-    margin-bottom: 1rem;
+.formWrapperStyles {
+    width: 100%;
+    background-color: var(--color-primary-dark);
+    padding: clamp(1rem, 2.5vw, 2rem);
+    border-radius: 1.5rem;
 }
 
-.callbackTitleStyles p {
-    color: var(--text-primary);
-    margin-bottom: 1rem;
-    text-align: justify;
+.formHeaderStyles {
+    margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+    color: var(--color-text-inverse);
+}
+
+.formHeaderStyles h1 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+}
+
+.formHeaderStyles p {
+    margin-bottom: 0;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.callbackFormRow {
+    align-items: center;
+    width: 100%;
+    margin: 0;
+    row-gap: 0.75rem;
+    --bs-gutter-x: 1rem;
+}
+
+.callbackFormColumn {
+    min-width: 0;
+}
+
+.callbackFormColumn :global(.callback-form),
+.callbackFormColumn :global(.callback-form form) {
+    width: 100%;
+}
+
+.callbackFormColumn :global(.callback-form .form-control) {
+    min-height: 3rem;
+}
+
+.callbackImageColumn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.callbackImage {
+    width: 100%;
+    max-width: 15rem;
+    height: auto;
+    object-fit: contain;
 }
 /* end callback section styles */
 
@@ -809,6 +855,15 @@
 
     .eventsRow > div:only-child .eventsCardStyles {
         aspect-ratio: 4 / 3;
+    }
+
+    .formWrapperStyles {
+        padding: 1rem;
+        border-radius: 1rem;
+    }
+
+    .callbackImage {
+        max-width: 11rem;
     }
 }
 

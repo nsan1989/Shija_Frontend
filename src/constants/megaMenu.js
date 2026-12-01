@@ -23,7 +23,12 @@ export const MegaMenu = [
                 name: "Leadership",
                 icon: "",
                 secondSubMenu: [
-                    { name: "Board of Direstors", path: "/directors" },
+                    { name: "Dr. Palin Khundongbam", path: "/management/dr-palin-khundongbam-founder-chairman" },
+                    { name: "Dr. Bonney Khundongbam", path: "/management/dr-bonney-khundongbam-ceo" },
+                    { name: "Dr. Jugindra Sorokhaibam", path: "/management/dr-jugindra-sorokhaibam-director-medical-services" },
+                    { name: "Mrs. Gayatri Maibam", path: "/management/gayatri-maibam-director-human-resources" },
+                    { name: "Mr. Suresh Thokchom", path: "/management/suresh-thokchom-director-executive-director" },
+                    { name: "Mr. Santosh Shekhar", path: "/management/santosh-shekhar-general-manager" },
                 ],
             },
             {
@@ -33,6 +38,7 @@ export const MegaMenu = [
                     { name: "SAHS", path: "" },
                     { name: "SAN", path: "" },
                     { name: "SPRA", path: "" },
+                    { name: "St. Anthony School", path: "" },
                 ],
             },
             {
@@ -115,7 +121,7 @@ export const MegaMenu = [
             {
                 name: "Health Check",
                 icon: "",
-                path: "",
+                path: "/health-check",
             },
             {
                 name: "Home Care",
@@ -156,7 +162,7 @@ export const MegaMenu = [
             {
                 name: "Downloads",
                 icon: "",
-                path: "",
+                path: "/downloads",
             },
         ],
     },

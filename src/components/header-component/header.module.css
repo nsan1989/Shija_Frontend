@@ -1,4 +1,4 @@
-@import "../../index.css";
+@import "../../styles/variable.css";
 
 
 /* ================= NAVBAR ================= */
@@ -7,6 +7,7 @@
   transition: background-color 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   padding: 0 0.5rem;
+  height: 6rem;
 }
 
 .navbarWrapperStyles:hover {
@@ -24,6 +25,74 @@
 .navbarScrolled {
   background-color: var(--color-background);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.headerActions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.callbackButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.55rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: var(--color-text-inverse);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.callbackButton:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.callbackButton:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.themeToggle:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.themeToggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.navbarTransparent .themeToggle {
+  color: #fff;
+}
+
+.navbarTransparent:hover .themeToggle {
+  color: var(--color-text);
 }
 
 /* ================= NAV LINKS ================= */
@@ -175,6 +244,31 @@
     height: 3rem;
   }
 
+  .headerActions {
+    position: absolute;
+    top: 50%;
+    right: 4.5rem;
+    transform: translateY(-50%);
+    gap: 0.25rem;
+    margin-left: 0;
+    z-index: 1021;
+  }
+
+  .callbackButton {
+    min-height: 2.25rem;
+    padding: 0.45rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .themeToggle {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .navbarTransparent .themeToggle {
+    color: var(--color-text);
+  }
+
   .navItemsWrapperStyles {
     position: absolute;
     left: 0 !important;
@@ -227,5 +321,27 @@
     padding: 1rem 1.25rem;
     border-top: 1px solid #e5e5e5;
     border-left: 0;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .callbackButton {
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  .callbackButton span {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .callbackButton {
+    width: 2.25rem;
+    padding: 0;
+  }
+
+  .callbackButton span {
+    display: none;
   }
 }

@@ -8,11 +8,11 @@ import styles from "./directors.module.css";
 
 const breadcrumbItems = [
   { href: "/", icon: <FaHome /> },
-  { label: "Directors", href: "/directors" },
+  { label: "Executive Director", href: "/management/suresh-thokchom-director-executive-director" },
 ];
 
-export default function DirectorsPage() {
-  TitleComponent("Directors");
+export default function ExecutiveDirectorPage() {
+  TitleComponent("Executive Director");
 
   return (
     <Container className={styles.pageWrapperStyle}>

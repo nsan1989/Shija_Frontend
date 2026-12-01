@@ -1,4 +1,4 @@
-@import "../../index.css";
+@import "../../styles/variable.css";
 
 .pageWrapperStyle {
     padding: clamp(4.5rem, 9vw, 7rem) 0 4rem;
@@ -18,7 +18,5 @@
 
 
 @media (max-width: 768px) {
-    .pageWrapperStyle {
-        margin-top: 3.5rem;
-    }
+    
 }

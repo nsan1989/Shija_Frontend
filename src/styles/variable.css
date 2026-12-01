@@ -1,4 +1,30 @@
 :root {
+    /* ============ 
+    shared theme tokens
+    ============ */
+
+    --color-primary: #762426;
+    --color-primary-dark: #54191B;
+    --color-primary-light: #F5E8E8;
+    --color-secondary: #08751B;
+    --color-secondary-dark: #075515;
+    --color-secondary-light: #E7F4E9;
+    --color-tertiary: #F4F7F4;
+
+    --color-background: #FFFFFF;
+    --color-surface: #FFFFFF;
+    --color-text: #252925;
+    --color-border: #D9E1DA;
+
+    --color-success: #08751B;
+    --color-error: #B42318;
+    --color-warning: #B7791F;
+
+    --font-display: 3rem;
+    --font-heading: 2rem;
+    --font-body: 1rem;
+    --font-size-secondary: 0.8rem;
+
     /* ============
     colors
     ============ */
@@ -83,5 +109,5 @@
     padding
     ============ */
 
-    --padding: 7rem 12rem
+    --padding: 6rem;
     }

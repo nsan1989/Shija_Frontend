@@ -1,20 +1,58 @@
 import { useState, useEffect, useRef } from "react";
-import { Container, Navbar, Nav, Image } from "react-bootstrap";
+import { Container, Navbar, Nav, Image, Modal } from "react-bootstrap";
 import { MegaMenu } from "../../constants/megaMenu";
 import styles from "./header.module.css";
-import { FaArrowLeft } from "react-icons/fa";
+import { FaArrowLeft, FaMoon, FaPhone, FaSun } from "react-icons/fa";
 import new_icon from "../../assets/icons/new_icon.png"
 import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
+import CallbackComponent from "../callback-component/CallbackComponent";
 
 export default function HeaderComponent() {
   const [activeMegaIndex, setActiveMegaIndex] = useState(null);
   const [activeFirstIndex, setActiveFirstIndex] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [showCallbackModal, setShowCallbackModal] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    const storedTheme = window.localStorage.getItem("theme");
+    if (storedTheme === "light" || storedTheme === "dark") {
+      return storedTheme;
+    }
+
+    return window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  });
   const closeTimer = useRef(null);
   const location = useLocation();
   const isHome = location.pathname === "/";
+
+  useEffect(() => {
+    const storedTheme = window.localStorage.getItem("theme");
+    if (storedTheme === "light" || storedTheme === "dark") {
+      document.documentElement.setAttribute("data-theme", storedTheme);
+      return;
+    }
+
+    document.documentElement.removeAttribute("data-theme");
+    const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+    const updateTheme = (event) => {
+      const currentPreference = window.localStorage.getItem("theme");
+      if (currentPreference !== "light" && currentPreference !== "dark") {
+        setTheme(event.matches ? "dark" : "light");
+      }
+    };
+    colorScheme.addEventListener("change", updateTheme);
+    return () => colorScheme.removeEventListener("change", updateTheme);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    setTheme(nextTheme);
+    document.documentElement.setAttribute("data-theme", nextTheme);
+    window.localStorage.setItem("theme", nextTheme);
+  };
 
   /* Scroll effect */
   useEffect(() => {
@@ -205,7 +243,47 @@ export default function HeaderComponent() {
             ))}
           </Nav>
         </Navbar.Collapse>
+        <div className={styles.headerActions}>
+          <button
+            type="button"
+            className={styles.callbackButton}
+            onClick={() => setShowCallbackModal(true)}
+            aria-label="Request a Callback"
+            title="Request a Callback"
+            aria-haspopup="dialog"
+            aria-controls="callback-modal"
+          >
+            <FaPhone aria-hidden="true" />
+            <span>Request a Callback</span>
+          </button>
+          <button
+            type="button"
+            className={styles.themeToggle}
+            onClick={toggleTheme}
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            aria-pressed={theme === "dark"}
+          >
+            {theme === "dark" ? <FaSun aria-hidden="true" /> : <FaMoon aria-hidden="true" />}
+          </button>
+        </div>
       </Container>
+      <Modal
+        id="callback-modal"
+        show={showCallbackModal}
+        onHide={() => setShowCallbackModal(false)}
+        centered
+        size="lg"
+        scrollable
+        aria-labelledby="callback-modal-title"
+      >
+        <Modal.Header closeButton>
+          <Modal.Title id="callback-modal-title">Request a Callback</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <CallbackComponent />
+        </Modal.Body>
+      </Modal>
     </Navbar>
   );
 }

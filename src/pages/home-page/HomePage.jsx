@@ -13,12 +13,16 @@ import FaqComponent from "../../components/faq-component/FaqComponent";
 import styles from "./home.module.css";
 import { FaArrowRightLong } from "react-icons/fa6";
 import { FaBed, FaBuildingShield, FaUserDoctor } from "react-icons/fa6";
-import useEventsViewData from "../../api/events_view_api";
 import ButtonComponent from "../../components/button-component/ButtonComponent";
 import CardComponent from "../../components/card-component/CardComponent";
-import { getServiceData, getServiceUrl } from "../../services/apiService";
+import {
+  getEventsData,
+  getEventsUrl,
+  getServiceData,
+  getServiceUrl,
+} from "../../services/apiService";
 import SectionHeaderComponent from "../../components/section-header-component/SectionHeaderComponent";
-import { color } from "three/tsl";
+import image from "../../assets/images/image.png";
 
 const alphabets = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 
@@ -32,10 +36,8 @@ const aboutCards = [
 export default function HomePage() {
   TitleComponent("Home");
   const [serviceData, setServiceData] = useState([]);
+  const [newEventsData, setNewEventsData] = useState([]);
   const [error, setError] = useState(null);
-  const { data: eventsViewData } = useEventsViewData();
-  const events = eventsViewData?.events_view_data || [];
-  const newEventsData = events && events.length > 0 ? events : [];
   const [indexData, setIndexData] = useState({});
   const [selectedLetter, setSelectedLetter] = useState("A");
 
@@ -57,9 +59,11 @@ export default function HomePage() {
   }, []);
 
   const diseases = indexData[selectedLetter] || [];
-  const visibleServices = serviceData.filter(
-    (item) => item?.title || item?.sub_title || item?.icon || item?.image,
-  ).slice(0, 3);
+  const visibleServices = serviceData
+    .filter(
+      (item) => item?.title || item?.sub_title || item?.icon || item?.image,
+    )
+    .slice(0, 3);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -74,6 +78,38 @@ export default function HomePage() {
     };
 
     fetchData();
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    const fetchEvents = async () => {
+      try {
+        const response = await getEventsData();
+        const events = Array.isArray(response)
+          ? response
+          : Array.isArray(response?.msg)
+            ? response.msg
+            : Array.isArray(response?.events_view_data)
+              ? response.events_view_data
+              : [];
+
+        if (active) setNewEventsData(events);
+      } catch (fetchError) {
+        if (active) {
+          setError(
+            fetchError instanceof Error
+              ? fetchError.message
+              : "Unable to load events.",
+          );
+        }
+      }
+    };
+
+    fetchEvents();
+    return () => {
+      active = false;
+    };
   }, []);
 
   return (
@@ -94,9 +130,11 @@ export default function HomePage() {
       >
         <Container>
           <div className={`section-title ${styles["discoverTitleStyle"]}`}>
-            <SectionHeaderComponent 
-              title="Discover Our Centres of Clinical Excellence" 
-              subtitle={"Experience world-class healthcare at Apollo's specialized hubs of medical innovation. Our state-of-the-art centres deliver unparalleled expertise in key specialties and super specialties. Each centre stands as a beacon of cutting-edge care, setting new benchmarks in clinical outcomes globally."}
+            <SectionHeaderComponent
+              title="Discover Our Centres of Clinical Excellence"
+              subtitle={
+                "Experience world-class healthcare at Apollo's specialized hubs of medical innovation. Our state-of-the-art centres deliver unparalleled expertise in key specialties and super specialties. Each centre stands as a beacon of cutting-edge care, setting new benchmarks in clinical outcomes globally."
+              }
             />
           </div>
           <div className="mb-5">
@@ -140,10 +178,10 @@ export default function HomePage() {
               <div
                 className={`section-title mb-3 ${styles["diseaseTitleStyle"]}`}
               >
-                <SectionHeaderComponent 
-                  title="Find Diseases & Conditions By Alphabet" 
+                <SectionHeaderComponent
+                  title="Find Diseases & Conditions By Alphabet"
                   titleStyle={{
-                    color: "#fff"
+                    color: "#fff",
                   }}
                 />
                 <div className={`alphabet-warpper rounded-4 ${styles["grid"]}`}>
@@ -209,8 +247,8 @@ export default function HomePage() {
       <section className={`services-section ${styles.serviceSectionStyles}`}>
         <Container>
           <div className={styles.serviceHeader}>
-            <SectionHeaderComponent 
-              title="Our Services" 
+            <SectionHeaderComponent
+              title="Our Services"
               subtitle="Explore essential healthcare services designed to support your care journey at every stage."
               style={{
                 display: "block",
@@ -219,10 +257,15 @@ export default function HomePage() {
           </div>
           <div className={styles.serviceGrid}>
             {visibleServices.map((item, index) => (
-              <article key={item.id || item.title || index} className={styles.serviceCard}>
+              <article
+                key={item.id || item.title || index}
+                className={styles.serviceCard}
+              >
                 <div className={styles.serviceImageWrap}>
                   <img
-                    src={item.icon || item.image || ""}
+                    src={
+                      item.icon || (item.image ? getServiceUrl(item.image) : "")
+                    }
                     alt={item.title || "Service"}
                     loading="lazy"
                   />
@@ -272,7 +315,7 @@ export default function HomePage() {
                 >
                   <Card className={`event-card ${styles["eventsCardStyles"]}`}>
                     <Image
-                      src={items.image}
+                      src={getEventsUrl(items.image)}
                       alt={items.event_name}
                       loading="lazy"
                     />
@@ -309,12 +352,10 @@ export default function HomePage() {
               <div className={`about-text ${styles.aboutTextStyles}`}>
                 <p>
                   Established in 1985,{" "}
-                  <strong>
-                    Shija Hospitals and Research Institute (SHRI)
-                  </strong>{" "}
-                  has evolved into a 350-bed multi-specialty hospital in
-                  Imphal, offering advanced secondary and tertiary healthcare
-                  with modern facilities and a large professional team. It also
+                  <strong>Shija Hospitals and Research Institute (SHRI)</strong>{" "}
+                  has evolved into a 350-bed multi-specialty hospital in Imphal,
+                  offering advanced secondary and tertiary healthcare with
+                  modern facilities and a large professional team. It also
                   established the{" "}
                   <strong>Shija Academy of Health Sciences (SAHS)</strong>,
                   Northeast India’s first homegrown medical college, and
@@ -322,8 +363,8 @@ export default function HomePage() {
                   transplants. With strong government empanelments, medical
                   education programs, and international initiatives, SHRI plays
                   a key role in regional healthcare and aims to become a global
-                  healthcare leader while promoting Manipur as a medical
-                  tourism destination.
+                  healthcare leader while promoting Manipur as a medical tourism
+                  destination.
                 </p>
               </div>
             </Col>
@@ -361,8 +402,8 @@ export default function HomePage() {
       >
         <Container>
           <div className={`section-title ${styles["callbackTitleStyles"]}`}>
-            <SectionHeaderComponent 
-              title="Frequently Asked Questions - Shija Hospitals" 
+            <SectionHeaderComponent
+              title="Frequently Asked Questions - Shija Hospitals"
               subtitle="Explore detailed answers to commonly asked questions about
               healthcare services, specialist consultations, treatment
               processes, and patient care at Apollo Hospitals, one of India’s
@@ -372,8 +413,25 @@ export default function HomePage() {
           <div className="section-content mb-5">
             <FaqComponent />
           </div>
-          <div className="section-content">
-            <CallbackFunction />
+          <div className={styles.formWrapperStyles}>
+            <Row className={styles.callbackFormRow}>
+              <Col md={12} lg={8} className={styles.callbackFormColumn}>
+                <SectionHeaderComponent
+                  style={styles.formHeaderStyles}
+                  title="Request a Callback"
+                  subtitle="Could not find what you are looking for?"
+                />
+                <CallbackFunction />
+              </Col>
+              <Col md={12} lg={4} className={styles.callbackImageColumn}>
+                <Image
+                  src={image}
+                  alt="callback image"
+                  className={styles.callbackImage}
+                  fluid
+                />
+              </Col>
+            </Row>
           </div>
         </Container>
       </section>

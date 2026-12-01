@@ -1,0 +1,251 @@
+/* =========================================
+   1. DEFAULT THEME - LIGHT MODE
+========================================= */
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  /* Background */
+  --color-background: #FFFFFF;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F4F7F4;
+  --color-surface-hover: #E9EFEA;
+
+  /* Text */
+  --color-text: #252925;
+  --color-text-secondary: #4B544B;
+  --color-text-muted: #6E786E;
+  --color-text-inverse: #FFFFFF;
+
+  /* Borders */
+  --color-border: #D9E1DA;
+  --color-border-light: #EDF2EE;
+  --color-border-dark: #BCC7BE;
+
+  /* Brand */
+  --color-primary: #762426;
+  --color-primary-dark: #54191B;
+  --color-primary-hover: #54191B;
+  --color-primary-active: #431315;
+  --color-primary-light: #F5E8E8;
+
+  --color-secondary: #08751B;
+  --color-secondary-dark: #075515;
+  --color-secondary-hover: #075515;
+  --color-secondary-light: #E7F4E9;
+  --color-tertiary: #F4F7F4;
+
+  /* Status */
+  --color-success: #08751B;
+  --color-success-light: #E7F4E9;
+
+  --color-warning: #B7791F;
+  --color-warning-light: #FDF4E3;
+
+  --color-danger: #B42318;
+  --color-error: #B42318;
+  --color-danger-light: #FEECEB;
+
+  --color-info: #0E6BA8;
+  --color-info-light: #E8F4FA;
+
+  /* Links */
+  --color-link: #762426;
+  --color-link-hover: #54191B;
+
+  /* Compatibility aliases used by existing stylesheets */
+  --primary-color: var(--color-primary);
+  --primary-hover: var(--color-primary-hover);
+  --secondary-color: var(--color-secondary);
+  --secondary-hover: var(--color-secondary-hover);
+  --tertiary-color: var(--color-tertiary);
+  --tertiary-hover: var(--color-tertiary);
+  --success-color: var(--color-success);
+  --danger-color: var(--color-danger);
+  --warning-color: var(--color-warning);
+  --info-color: var(--color-info);
+  --text-primary: var(--color-primary);
+  --text-secondary: var(--color-secondary);
+  --text-tertiary: var(--color-tertiary);
+  --text-dark: var(--color-text);
+  --text-muted: var(--color-text-muted);
+  --text-light: var(--color-text-inverse);
+  --bg-primary: var(--color-primary);
+  --bg-secondary: var(--color-secondary);
+  --bg-tertiary: var(--color-tertiary);
+  --bg-light: var(--color-surface-secondary);
+  --border-color: var(--color-border);
+  --border-light: var(--color-border-light);
+}
+
+
+/* =========================================
+   2. DARK THEME
+========================================= */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Background */
+  --color-background: #141714;
+  --color-surface: #1D211D;
+  --color-surface-secondary: #252925;
+  --color-surface-hover: #303630;
+
+  /* Text */
+  --color-text: #F4F7F4;
+  --color-text-secondary: #D9E1DA;
+  --color-text-muted: #9AA59C;
+  --color-text-inverse: #141714;
+
+  /* Borders */
+  --color-border: #323932;
+  --color-border-light: #252925;
+  --color-border-dark: #454E45;
+
+  /* Brand */
+  --color-primary: #B84A4D;
+  --color-primary-dark: #762426;
+  --color-primary-hover: #CE6366;
+  --color-primary-active: #9A3639;
+  --color-primary-light: #3B1618;
+
+  --color-secondary: #2EA043;
+  --color-secondary-dark: #08751B;
+  --color-secondary-hover: #3FB950;
+  --color-secondary-light: #103217;
+  --color-tertiary: #202520;
+
+  /* Status */
+  --color-success: #2EA043;
+  --color-success-light: #103217;
+
+  --color-warning: #D99B38;
+  --color-warning-light: #3D280A;
+
+  --color-danger: #E5534B;
+  --color-error: #E5534B;
+  --color-danger-light: #421715;
+
+  --color-info: #4DA3D9;
+  --color-info-light: #122D3D;
+
+  /* Links */
+  --color-link: #D47477;
+  --color-link-hover: #F5E8E8;
+
+  /* Compatibility aliases used by existing stylesheets */
+  --primary-color: var(--color-primary);
+  --primary-hover: var(--color-primary-hover);
+  --secondary-color: var(--color-secondary);
+  --secondary-hover: var(--color-secondary-hover);
+  --tertiary-color: var(--color-tertiary);
+  --tertiary-hover: var(--color-tertiary);
+  --success-color: var(--color-success);
+  --danger-color: var(--color-danger);
+  --warning-color: var(--color-warning);
+  --info-color: var(--color-info);
+  --text-primary: var(--color-primary);
+  --text-secondary: var(--color-secondary);
+  --text-tertiary: var(--color-tertiary);
+  --text-dark: var(--color-text);
+  --text-muted: var(--color-text-muted);
+  --text-light: var(--color-text-inverse);
+  --bg-primary: var(--color-primary);
+  --bg-secondary: var(--color-secondary);
+  --bg-tertiary: var(--color-tertiary);
+  --bg-light: var(--color-surface-secondary);
+  --border-color: var(--color-border);
+  --border-light: var(--color-border-light);
+}
+
+
+/* =========================================
+   3. SYSTEM PREFERENCE
+   Used when no theme is explicitly selected
+========================================= */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+
+    /* Background */
+    --color-background: #141714;
+    --color-surface: #1D211D;
+    --color-surface-secondary: #252925;
+    --color-surface-hover: #303630;
+
+    /* Text */
+    --color-text: #F4F7F4;
+    --color-text-secondary: #D9E1DA;
+    --color-text-muted: #9AA59C;
+    --color-text-inverse: #141714;
+
+    /* Borders */
+    --color-border: #323932;
+    --color-border-light: #252925;
+    --color-border-dark: #454E45;
+
+    /* Brand */
+    --color-primary: #B84A4D;
+    --color-primary-dark: #762426;
+    --color-primary-hover: #CE6366;
+    --color-primary-active: #9A3639;
+    --color-primary-light: #3B1618;
+
+    --color-secondary: #2EA043;
+    --color-secondary-dark: #08751B;
+    --color-secondary-hover: #3FB950;
+    --color-secondary-light: #103217;
+    --color-tertiary: #202520;
+
+    /* Status */
+    --color-success: #2EA043;
+    --color-success-light: #103217;
+
+    --color-warning: #D99B38;
+    --color-warning-light: #3D280A;
+
+    --color-danger: #E5534B;
+    --color-error: #E5534B;
+    --color-danger-light: #421715;
+
+    --color-info: #4DA3D9;
+    --color-info-light: #122D3D;
+
+    /* Links */
+    --color-link: #D47477;
+    --color-link-hover: #F5E8E8;
+
+    --primary-color: var(--color-primary);
+    --primary-hover: var(--color-primary-hover);
+    --secondary-color: var(--color-secondary);
+    --secondary-hover: var(--color-secondary-hover);
+    --tertiary-color: var(--color-tertiary);
+    --tertiary-hover: var(--color-tertiary);
+    --success-color: var(--color-success);
+    --danger-color: var(--color-danger);
+    --warning-color: var(--color-warning);
+    --info-color: var(--color-info);
+    --text-primary: var(--color-primary);
+    --text-secondary: var(--color-secondary);
+    --text-tertiary: var(--color-tertiary);
+    --text-dark: var(--color-text);
+    --text-muted: var(--color-text-muted);
+    --text-light: var(--color-text-inverse);
+    --bg-primary: var(--color-primary);
+    --bg-secondary: var(--color-secondary);
+    --bg-tertiary: var(--color-tertiary);
+    --bg-light: var(--color-surface-secondary);
+    --border-color: var(--color-border);
+    --border-light: var(--color-border-light);
+  }
+}
+
+html,
+body,
+#root {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}

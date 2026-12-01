@@ -33,6 +33,13 @@ export async function apiFetch(path, options = {}) {
   return body;
 }
 
+
+// function to get organization info data.
+export function getOrganizationInfoData() {
+  return apiFetch("");
+}
+
+
 // function to get banner data.
 export function getBannerData() {
   return apiFetch("sendbanner");
@@ -85,6 +92,11 @@ export function getNewsSlidesData() {
 // news slides base url.
 export const NEWS_SLIDES_URL = `${BASE_URL}news/`
 
+// function to get news slides file URL.
+export function getNewsSlidesUrl(filename) {
+  return `${NEWS_SLIDES_URL}${filename}`;
+}
+
 // function to get all news data.
 export function getAllNewsData() {
   return apiFetch("newsall");
@@ -92,6 +104,11 @@ export function getAllNewsData() {
 
 // all news base url.
 export const ALL_NEWS_URL = `${BASE_URL}news/`
+
+// function to get all news file URL.
+export function getAllNewsUrl(filename) {
+  return `${ALL_NEWS_URL}${filename}`;
+}
 
 // function to get news details data.
 export function getNewsDetailsData() {
@@ -101,6 +118,11 @@ export function getNewsDetailsData() {
 // news details base url.
 export const NEWS_DETAILS_URL = `${BASE_URL}news/`
 
+// function to get news details file URL.
+export function getNewsDetailsUrl(filename) {
+  return `${NEWS_DETAILS_URL}${filename}`;
+}
+
 // function to get all events data.
 export function getEventsData() {
   return apiFetch("eventsall");
@@ -108,6 +130,11 @@ export function getEventsData() {
 
 // events base url.
 export const EVENTS_URL = `${BASE_URL}events/`
+
+// function to get events file URL.
+export function getEventsUrl(filename) {
+  return `${EVENTS_URL}${filename}`;
+}
 
 // function to get all camps data.
 export function getCampsData() {
@@ -117,6 +144,11 @@ export function getCampsData() {
 // camps base url.
 export const CAMPS_URL = `${BASE_URL}camps/`
 
+// function to get camps file URL.
+export function getCampsUrl(filename) {
+  return `${CAMPS_URL}${filename}`;
+}
+
 // function to get empanelled orgs data.
 export function getEmpanelledOrgData() {
   return apiFetch("sendemporg");
@@ -124,6 +156,11 @@ export function getEmpanelledOrgData() {
 
 // empanelled org base url.
 export const EMP_ORG_URL = `${BASE_URL}empa/`
+
+// function to get empanelled org file URL.
+export function getEmpanelledOrgUrl(filename) {
+  return `${EMP_ORG_URL}${filename}`;
+}
 
 // function to get discover data.
 export function getDiscoverData() {
@@ -133,6 +170,11 @@ export function getDiscoverData() {
 // discover base url.
 export const DISCOVER_URL = `${BASE_URL}section/`
 
+// function to get discover file URL.
+export function getDiscoverUrl(filename) {
+  return `${DISCOVER_URL}${filename}`;
+}
+
 // function to get testimonial data.
 export function getTestimonialData() {
   return apiFetch("sendtestimonial");
@@ -140,3 +182,21 @@ export function getTestimonialData() {
 
 // testimonial base url.
 export const TESTIMONIAL_URL = `${BASE_URL}testimonial/`
+
+// function to get testimonial file URL.
+export function getTestimonialUrl(filename) {
+  return `${TESTIMONIAL_URL}${filename}`;
+}
+
+// function to get health package list data.
+export function getHealthPackageListData() {
+  return apiFetch("healthpackagelist");
+}
+
+// health package list base url.
+export const HEALTH_PACKAGE_LIST_URL = `${BASE_URL}healthcheck/`
+
+// function to get health package list file URL.
+export function getHealthPackageListUrl(filename) {
+  return `${HEALTH_PACKAGE_LIST_URL}${filename}`;
+}

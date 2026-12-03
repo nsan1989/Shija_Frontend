@@ -149,6 +149,8 @@ export function getCampsUrl(filename) {
   return `${CAMPS_URL}${filename}`;
 }
 
+export const getCampUrl = getCampsUrl;
+
 // function to get empanelled orgs data.
 export function getEmpanelledOrgData() {
   return apiFetch("sendemporg");

@@ -7,6 +7,9 @@ import new_icon from "../../assets/icons/new_icon.png"
 import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
 import CallbackComponent from "../callback-component/CallbackComponent";
+import ExternalLinkComponent from "../external-link-component/ExternalLinkComponent";
+
+const isExternalUrl = (url) => /^https?:\/\//i.test(url || "");
 
 export default function HeaderComponent() {
   const [activeMegaIndex, setActiveMegaIndex] = useState(null);
@@ -169,9 +172,16 @@ export default function HeaderComponent() {
                             className={styles.firstSubMenuItem}
                             onClick={() => setActiveFirstIndex(firstIndex)}
                           >
-                            <Link to={firstItem.path}>
-                              {firstItem.name}
-                            </Link>
+                            {isExternalUrl(firstItem.path) ? (
+                              <ExternalLinkComponent
+                                href={firstItem.path}
+                                className={styles.firstSubMenuExternal}
+                              >
+                                {firstItem.name}
+                              </ExternalLinkComponent>
+                            ) : (
+                              <Link to={firstItem.path}>{firstItem.name}</Link>
+                            )}
                           </div>
                         ))}
                       </div>
@@ -200,13 +210,24 @@ export default function HeaderComponent() {
                             : item.firstSubMenu[activeFirstIndex]
                           )?.secondSubMenu || []
                         ).map((secondItem, secondIndex) => (
-                          <Nav.Link
-                            key={secondIndex}
-                            href={secondItem.path}
-                            className={styles.secondSubMenuItem}
-                          >
+                          isExternalUrl(secondItem.path) ? (
+                            <ExternalLinkComponent
+                              key={secondIndex}
+                              href={secondItem.path}
+                              className={styles.secondSubMenuExternal}
+                            >
                               {secondItem.name}
-                          </Nav.Link>
+                            </ExternalLinkComponent>
+                          ) : (
+                            <Nav.Link
+                              as={Link}
+                              key={secondIndex}
+                              to={secondItem.path}
+                              className={styles.secondSubMenuItem}
+                            >
+                              {secondItem.name}
+                            </Nav.Link>
+                          )
                         ))}
                       </div>
                     )}
@@ -214,27 +235,15 @@ export default function HeaderComponent() {
                       <div className={styles.quickLinksColumn}>
                         <h3>Quick Links</h3>
                         <a href="tel:18605001066">24/7 Helpline</a>
-                        <a
-                          href="https://opdschedule.shijahospitals.com/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
+                        <ExternalLinkComponent href="https://opdschedule.shijahospitals.com/">
                           OPD Schedule
-                        </a>
-                        <a
-                          href="http://mobihistree.shijahospitals.com:8001/PatientPortal/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
+                        </ExternalLinkComponent>
+                        <ExternalLinkComponent href="http://mobihistree.shijahospitals.com:8001/PatientPortal/">
                           Book an Appointment
-                        </a>
-                        <a
-                          href="http://mobihistree.shijahospitals.com:9999/shijareport/"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
+                        </ExternalLinkComponent>
+                        <ExternalLinkComponent href="http://mobihistree.shijahospitals.com:9999/shijareport/">
                           Lab Reports
-                        </a>
+                        </ExternalLinkComponent>
                       </div>
                     )}
                   </div>

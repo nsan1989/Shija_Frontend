@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { Container, Image } from "react-bootstrap";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Autoplay, Pagination, Navigation } from "swiper/modules";
@@ -7,64 +7,38 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 import styles from "./banner.module.css";
 import { getBannerData, getBannerUrl } from "../../services/apiService";
-
-// Fallback banner data when API fails
-const fallbackBanners = [
-  {
-    desktop:
-      "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1920&q=80",
-    mobile:
-      "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=768&q=80",
-    video:
-      "https://assets.mixkit.co/videos/preview/mixkit-doctors-and-nurses-in-a-hospital-4235-large.mp4",
-  },
-  {
-    desktop:
-      "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=1920&q=80",
-    mobile:
-      "https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?w=768&q=80",
-    video: null,
-  },
-  {
-    desktop:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1920&q=80",
-    mobile:
-      "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=768&q=80",
-    video: null,
-  },
-];
+import { useApiData } from "../../hooks/useApiData";
+import SkeletonComponent from "../skeleton-component/SkeletonComponent";
 
 export default function BannerComponent() {
-  const [banner, setBanner] = useState([]);
-  const [error, setError] = useState(null);
+  const { data: banner, loading, error } = useApiData(getBannerData, {
+    initialData: null,
+    validate: (response) =>
+      response?.status === "success" && Array.isArray(response.msg),
+  });
   const [activeIndex, setActiveIndex] = useState(0);
   const videoRef = useRef(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const bannerData = await getBannerData();
-        if (bannerData?.status === "success" && Array.isArray(bannerData.msg)) {
-          setBanner(bannerData.msg);
-        }
-      } catch (err) {
-        setError(
-          err instanceof Error ? err.message : "Unable to load banners.",
-        );
-      }
-    };
-
-    fetchData();
-  }, []);
 
   if (error) {
     return <div role="alert">{error}</div>;
   }
 
+  if (loading) {
+    return (
+      <div className={`banner-wrapper ${styles["banner-section-styles"]}`}>
+        <SkeletonComponent
+          variant="rect"
+          height="100vh"
+          className={styles.bannerSkeleton}
+        />
+      </div>
+    );
+  }
+
   // Transform API data to match our format
   const transformBannerData = (bannerData) => {
-    if (!Array.isArray(bannerData) || bannerData.length === 0) {
-      return fallbackBanners;
+    if (!Array.isArray(bannerData)) {
+      return [];
     }
 
     return bannerData.map((item) => ({
@@ -75,6 +49,10 @@ export default function BannerComponent() {
   };
 
   const banners = transformBannerData(banner);
+
+  if (banners.length === 0) {
+    return null;
+  }
 
   return (
     <div className={`banner-wrapper ${styles[`banner-section-styles`]}`}>

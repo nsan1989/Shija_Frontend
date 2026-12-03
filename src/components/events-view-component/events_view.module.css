@@ -1,0 +1,77 @@
+.eventWrapperStyles {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.eventHeader h2 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.eventGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+}
+
+.eventCard {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid rgba(84, 25, 27, 0.12);
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+.eventImage {
+    width: 100%;
+    height: 100%;
+    min-height: 9rem;
+    object-fit: cover;
+}
+
+.eventDetails {
+    display: grid;
+    align-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.eventName {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.eventLinkStyles {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.eventLinkStyles:hover,
+.eventLinkStyles:focus-visible {
+    text-decoration: underline;
+}
+
+.eventMeta {
+    margin: 0;
+    color: #5e5e5e;
+}
+
+.eventMeta span {
+    font-weight: 700;
+}
+
+.statusMessage {
+    margin: 0;
+    color: #5e5e5e;
+}
+
+@media (max-width: 575.98px) {
+    .eventCard {
+        grid-template-columns: 1fr;
+    }
+
+    .eventImage {
+        height: 12rem;
+    }
+}

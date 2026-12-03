@@ -169,6 +169,18 @@
   color: var(--text-light);
 }
 
+.firstSubMenuItem .firstSubMenuExternal {
+  display: block;
+  padding: 12px 16px;
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+
+.firstSubMenuItem .firstSubMenuExternal:hover {
+  background-color: var(--color-primary-dark);
+  color: var(--text-light);
+}
+
 .secondSubMenu {
   width: 45%;
   box-sizing: border-box;
@@ -184,9 +196,22 @@
   color: var(--color-primary-dark) !important;
 }
 
+.secondSubMenu .secondSubMenuExternal {
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+  color: var(--color-primary-dark);
+  text-decoration: none;
+}
+
 .secondSubMenuItem:hover {
   background-color: var(--color-primary-dark);
   color: var(--text-light) !important;
+}
+
+.secondSubMenu .secondSubMenuExternal:hover {
+  background-color: var(--color-primary-dark);
+  color: var(--text-light);
 }
 
 .quickLinksColumn {

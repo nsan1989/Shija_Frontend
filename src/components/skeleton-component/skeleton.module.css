@@ -1,0 +1,38 @@
+.group {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.skeleton {
+  display: block;
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #e8e8e8 25%, #f3f3f3 50%, #e8e8e8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+.text {
+  border-radius: 0.25rem;
+}
+
+.rect,
+.rounded {
+  border-radius: 0.25rem;
+}
+
+.circle {
+  border-radius: 50%;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

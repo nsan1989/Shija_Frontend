@@ -1,42 +1,17 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { getAwardsAndAccoladesData } from "../../services/apiService";
 import { htmlToText } from "../../utils/htmlToText";
 import styles from "./awards.module.css";
+import { useApiData } from "../../hooks/useApiData";
 
 const PREVIEW_COUNT = 3;
 
 export default function AwardsComponent({ preview = false }) {
-  const [awards, setAwards] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    let active = true;
-
-    const fetchAwards = async () => {
-      try {
-        const data = await getAwardsAndAccoladesData();
-        if (active) {
-          setAwards(Array.isArray(data?.msg) ? data.msg : []);
-        }
-      } catch (fetchError) {
-        if (active) {
-          setError(fetchError.message);
-        }
-      } finally {
-        if (active) {
-          setLoading(false);
-        }
-      }
-    };
-
-    fetchAwards();
-
-    return () => {
-      active = false;
-    };
-  }, []);
+  const { data: awards, loading, error } = useApiData(getAwardsAndAccoladesData, {
+    initialData: [],
+    validate: (response) =>
+      response?.status === "success" && Array.isArray(response.msg),
+  });
 
   const visibleAwards = preview ? awards.slice(0, PREVIEW_COUNT) : awards;
 

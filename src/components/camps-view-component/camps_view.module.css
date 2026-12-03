@@ -1,0 +1,77 @@
+.campWrapperStyles {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.campHeader h2 {
+    margin: 0;
+    font-weight: 700;
+}
+
+.campGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1rem;
+}
+
+.campCard {
+    display: grid;
+    grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
+    overflow: hidden;
+    border: 1px solid rgba(84, 25, 27, 0.12);
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
+.campImage {
+    width: 100%;
+    height: 100%;
+    min-height: 9rem;
+    object-fit: cover;
+}
+
+.campDetails {
+    display: grid;
+    align-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+}
+
+.campName {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.campLinkStyles {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.campLinkStyles:hover,
+.campLinkStyles:focus-visible {
+    text-decoration: underline;
+}
+
+.campMeta {
+    margin: 0;
+    color: #5e5e5e;
+}
+
+.campMeta span {
+    font-weight: 700;
+}
+
+.statusMessage {
+    margin: 0;
+    color: #5e5e5e;
+}
+
+@media (max-width: 575.98px) {
+    .campCard {
+        grid-template-columns: 1fr;
+    }
+
+    .campImage {
+        height: 12rem;
+    }
+}

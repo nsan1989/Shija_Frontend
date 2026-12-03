@@ -5,6 +5,10 @@
     position: relative;
 }
 
+.bannerSkeleton {
+    border-radius: 0 !important;
+}
+
 .slideContainer {
     position: relative;
     width: 100%;
@@ -111,6 +115,10 @@
 @media screen and (max-width: 767.98px) {
     .banner-section-styles {
         height: 60vh;
+    }
+
+    .bannerSkeleton {
+        height: 60vh !important;
     }
     
     .slideContainer {

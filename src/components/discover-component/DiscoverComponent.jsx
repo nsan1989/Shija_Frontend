@@ -4,13 +4,12 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 import { getCoeData, getCoeUrl } from "../../services/apiService";
 import ButtonComponent from "../button-component/ButtonComponent";
 import CardComponent from "../card-component/CardComponent";
+import { useApiData } from "../../hooks/useApiData";
+import SkeletonComponent from "../skeleton-component/SkeletonComponent";
 
 export default function DiscoverComponent() {
-  const [coeData, setCoeData] = useState([]);
-  const [error, setError] = useState(null);
   const bodyRefs = useRef([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const discovers = coeData.slice(0, 5);
 
   const scrollToBody = (index) => {
     if (index < 0 || index >= discovers.length) return;
@@ -22,37 +21,28 @@ export default function DiscoverComponent() {
     setCurrentIndex(index);
   };
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const discoverData = await getCoeData();
-        if (
-          discoverData?.status === "success" &&
-          Array.isArray(discoverData.msg)
-        ) {
-          setCoeData(
-            discoverData.msg.map((item) => ({
-              ...item,
-              image: item.image || getCoeUrl(item.thumnail),
-            })),
-          );
-        } else {
-          setError("Unable to load discover content.");
-        }
-      } catch (err) {
-        setError(
-          err instanceof Error
-            ? err.message
-            : "Unable to load discover content.",
-        );
-      }
-    };
+  const {
+    data: coeData,
+    loading,
+    error,
+  } = useApiData(getCoeData, {
+    initialData: [],
+    validate: (response) =>
+      response?.status === "success" && Array.isArray(response.msg),
+  });
 
-    fetchData();
-  }, []);
+  const discovers = coeData.slice(0, 5);
 
   if (error) {
     return <div role="alert">{error}</div>;
+  }
+
+  if (loading) {
+    return (
+      <div>
+        <SkeletonComponent />
+      </div>
+    );
   }
 
   return (
@@ -70,7 +60,8 @@ export default function DiscoverComponent() {
                   backgroundColor:
                     currentIndex === index ? "var(--primary-color)" : "#fff",
                   borderColor: "var(--primary-color)",
-                  color: currentIndex === index ? "#fff" : "var(--primary-color)",
+                  color:
+                    currentIndex === index ? "#fff" : "var(--primary-color)",
                 }}
               />
             </div>
@@ -78,7 +69,6 @@ export default function DiscoverComponent() {
         </div>
         <div className={styles.discoverControls}>
           <ButtonComponent
-            variant="success"
             disabled={currentIndex === 0}
             onClick={() => scrollToBody(currentIndex - 1)}
             style={{
@@ -90,7 +80,6 @@ export default function DiscoverComponent() {
             icon={<FaChevronLeft />}
           />
           <ButtonComponent
-            variant="success"
             disabled={currentIndex >= discovers.length - 1}
             onClick={() => scrollToBody(currentIndex + 1)}
             style={{
@@ -114,11 +103,7 @@ export default function DiscoverComponent() {
             ref={(el) => (bodyRefs.current[index] = el)}
             className={styles.discoverSlide}
           >
-            <CardComponent
-              variant="left"
-              image={item.image}
-              text={item.body}
-            />
+            <CardComponent variant="left" image={getCoeUrl(item.thumnail)} text={item.body} />
           </div>
         ))}
       </div>

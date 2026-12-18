@@ -15,17 +15,14 @@ import { FaArrowRightLong } from "react-icons/fa6";
 import { FaBed, FaBuildingShield, FaUserDoctor } from "react-icons/fa6";
 import ButtonComponent from "../../components/button-component/ButtonComponent";
 import CardComponent from "../../components/card-component/CardComponent";
-import {
-  getEventsData,
-  getEventsUrl,
-  getServiceData,
-  getServiceUrl,
-} from "../../services/apiService";
+import { getEventsData, getEventsUrl } from "../../services/apiService";
 import SectionHeaderComponent from "../../components/section-header-component/SectionHeaderComponent";
 import image from "../../assets/images/image.png";
+import ServiceComponent from "../../components/service-component/ServiceComponent";
+import { useApiData } from "../../hooks/useApiData";
+import SkeletonComponent from "../../components/skeleton-component/SkeletonComponent";
 
 const alphabets = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-
 const DISEASE_INDEX_URL = "../Diseases-Repository/index/diseases-index.json";
 const aboutCards = [
   { title: "Total Caregivers", icon: <FaUserDoctor aria-hidden="true" /> },
@@ -35,9 +32,7 @@ const aboutCards = [
 
 export default function HomePage() {
   TitleComponent("Home");
-  const [serviceData, setServiceData] = useState([]);
-  const [newEventsData, setNewEventsData] = useState([]);
-  const [error, setError] = useState(null);
+  const [err, setError] = useState(null);
   const [indexData, setIndexData] = useState({});
   const [selectedLetter, setSelectedLetter] = useState("A");
 
@@ -59,58 +54,28 @@ export default function HomePage() {
   }, []);
 
   const diseases = indexData[selectedLetter] || [];
-  const visibleServices = serviceData
-    .filter(
-      (item) => item?.title || item?.sub_title || item?.icon || item?.image,
-    )
-    .slice(0, 3);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const data = await getServiceData();
-        if (data?.status === "success" && Array.isArray(data.msg)) {
-          setServiceData(data.msg);
-        }
-      } catch (err) {
-        setError(err.message);
-      }
-    };
+  const {
+    data: events,
+    loading,
+    error,
+  } = useApiData(getEventsData, {
+    initialData: [],
+    validate: (response) =>
+      response?.status === "success" && Array.isArray(response.msg),
+  });
 
-    fetchData();
-  }, []);
+  if (error) {
+    return <div role="alert">{error}</div>;
+  }
 
-  useEffect(() => {
-    let active = true;
-
-    const fetchEvents = async () => {
-      try {
-        const response = await getEventsData();
-        const events = Array.isArray(response)
-          ? response
-          : Array.isArray(response?.msg)
-            ? response.msg
-            : Array.isArray(response?.events_view_data)
-              ? response.events_view_data
-              : [];
-
-        if (active) setNewEventsData(events);
-      } catch (fetchError) {
-        if (active) {
-          setError(
-            fetchError instanceof Error
-              ? fetchError.message
-              : "Unable to load events.",
-          );
-        }
-      }
-    };
-
-    fetchEvents();
-    return () => {
-      active = false;
-    };
-  }, []);
+  if (loading) {
+    return (
+      <div>
+        <SkeletonComponent />
+      </div>
+    );
+  }
 
   return (
     <div className="home-wrapper">
@@ -246,52 +211,10 @@ export default function HomePage() {
       {/* services section */}
       <section className={`services-section ${styles.serviceSectionStyles}`}>
         <Container>
-          <div className={styles.serviceHeader}>
-            <SectionHeaderComponent
-              title="Our Services"
-              subtitle="Explore essential healthcare services designed to support your care journey at every stage."
-              style={{
-                display: "block",
-              }}
-            />
-          </div>
-          <div className={styles.serviceGrid}>
-            {visibleServices.map((item, index) => (
-              <article
-                key={item.id || item.title || index}
-                className={styles.serviceCard}
-              >
-                <div className={styles.serviceImageWrap}>
-                  <img
-                    src={
-                      item.icon || (item.image ? getServiceUrl(item.image) : "")
-                    }
-                    alt={item.title || "Service"}
-                    loading="lazy"
-                  />
-                </div>
-
-                <div className={styles.serviceBody}>
-                  <div>
-                    <h3>{item.title}</h3>
-                    <p>{item.sub_title}</p>
-                  </div>
-
-                  <div className={styles.serviceFooter}>
-                    <button type="button" className={styles.serviceAction}>
-                      <span>Know More</span>
-                      <span aria-hidden="true" className={styles.serviceArrow}>
-                        ↗
-                      </span>
-                    </button>
-                    <span className={styles.serviceIndex}>
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ServiceComponent
+            style={styles.serviceComponentStyle}
+            cardStyle={styles.serviceCardStyle}
+          />
         </Container>
       </section>
       {/* end of Services section */}
@@ -306,7 +229,7 @@ export default function HomePage() {
           </div>
           <div className="section-content">
             <Row className={styles.eventsRow}>
-              {newEventsData.map((items, index) => (
+              {events.map((items, index) => (
                 <Col
                   xs={12}
                   sm={6}

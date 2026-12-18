@@ -18,3 +18,8 @@
     color: var(--color-primary);
     font-weight: var(--font-regular);
 }
+
+.headerAlignStart {
+    align-items: flex-start;
+    text-align: start;
+}

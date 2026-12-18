@@ -102,7 +102,7 @@ function AppRoutes() {
         <Route path="/diseases-and-conditions" element={<DiseasesAndConditionsPage />} />
         <Route path="/disease-details/:diseaseId" element={<DiseasesDetailsPage />} />
         <Route path="/centres_of_excellence" element={<CentresOfExcellencePage />} />
-        <Route path="/centres_of_excellence/:coeId" element={<CentreOfExcellenceDetailsPage />} />
+        <Route path="/centres_of_excellence/:id" element={<CentreOfExcellenceDetailsPage />} />
         <Route path="/speciality_details" element={<SpecialitiesPage />} />
         <Route path="/disclaimer" element={<DisclaimerPage />} />
         <Route path="/privacy&policy" element={<PrivacyAndPolicyPage />} />

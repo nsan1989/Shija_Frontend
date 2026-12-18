@@ -4,7 +4,7 @@ export function useApiData(apiFn, options = {}) {
 
     const { initialData = null, validate, enabled = true } = options;
     const [data, setData] = useState(initialData);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(enabled);
     const [error, setError] = useState(null);
     
     const validateRef = useRef(validate);

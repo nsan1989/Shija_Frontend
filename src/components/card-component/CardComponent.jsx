@@ -45,10 +45,9 @@ export default function CardComponent({
           {text && <Card.Text>{text}</Card.Text>}
           {(icon || buttonLabel) && (
             <div>
-              {icon}
               {buttonLabel && (
                 <ButtonComponent
-                  variant="primary"
+                  variant=""
                   size="sm"
                   label={buttonLabel}
                   icon={icon}

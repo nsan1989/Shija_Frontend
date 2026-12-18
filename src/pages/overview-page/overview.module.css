@@ -1,22 +1,52 @@
 @import "../../styles/variable.css";
 
-.pageWrapperStyle {
-    padding: clamp(4.5rem, 9vw, 7rem) 0 4rem;
+.pageHeader {
+  padding: clamp(6rem, 9vw, 7.5rem) 0 2.5rem;
+  background: var(--color-tertiary);
+  border-bottom: 1px solid var(--color-border);
 }
 
-.titleStyle h3 {
-    color: var(--color-primary-dark);
-    font-size: var(--font-heading);
-    font-weight: var(--font-bold);
+.pageContainer {
+  max-width: 1280px;
 }
 
-.contentStyle p {
-    color: var(--color-primary);
-    font-size: var(--font-body);
-    font-weight: var(--font-light);
+.breadcrumbWrap {
+  margin-bottom: 1.25rem;
 }
 
+.headerCopy {
+  max-width: 720px;
+}
 
-@media (max-width: 768px) {
-    
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 0.65rem;
+  color: var(--color-secondary-dark);
+  font-size: var(--font-size-secondary);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.headerCopy h1 {
+  margin-bottom: 0.75rem;
+  color: var(--color-primary-dark);
+  font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+  font-weight: var(--font-bold);
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+.headerCopy p {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-text) 80%, transparent);
+  font-size: var(--font-body);
+  line-height: 1.7;
+}
+
+.contentSection {
+  min-height: 60vh;
+  padding: 2.5rem 0 4.5rem;
+  background: var(--color-background);
+  color: var(--color-text);
 }

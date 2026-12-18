@@ -6,6 +6,7 @@ import { FaHome } from "react-icons/fa";
 import { Container } from "react-bootstrap";
 import styles from "./overview.module.css";
 import { useLocation } from "react-router-dom";
+import PageHeaderComponent from "../../components/page-header-component/PageHeaderComponent";
 
 const breadcrumbItems = [
   { href: "/", icon: <FaHome /> },
@@ -71,22 +72,30 @@ export default function OverviewPage() {
   }, [location]);
 
   return (
-    <Container className={styles.pageWrapperStyle}>
-      <div className="overview-header">
-        <div className="mb-3">
-          {/* breadcrumb section */}
-          <BreadcrumbComponent items={breadcrumbItems} />
-        </div>
-      </div>
-      <div className="overview-content">
-        <OverviewSection />
-        <VisionMission />
-        <Anthem />
-        <div id="awards">
-          <AwardsComponent preview />
-        </div>
-        <Achievements />
-      </div>
-    </Container>
+    <>
+      <section className={styles.pageHeader}>
+        <Container className={styles.pageContainer}>
+          <div className={styles.breadcrumbWrap}>
+            <BreadcrumbComponent items={breadcrumbItems} />
+          </div>
+          <div className={styles.headerCopy}>
+            <span className={styles.eyebrow}>Company Overview</span>
+            <PageHeaderComponent
+              title="News, Events &amp; Community Outreach"
+              subtitle="Stay updated with official announcements, medical camps, hospital events, and media highlights from Shija Hospitals and Research Institute."
+            />
+          </div>
+        </Container>
+      </section>
+      <section className={styles.contentSection}>
+        <Container className={styles.pageContainer}>
+            <OverviewSection />
+            <VisionMission />
+            <Anthem />
+            <AwardsComponent preview />
+            <Achievements />
+        </Container>
+      </section>
+    </>
   );
 }

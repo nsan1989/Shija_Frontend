@@ -1,13 +1,15 @@
-import { useEffect, useState } from "react";
-import { Container } from "react-bootstrap";
+import { useCallback } from "react";
+import { Container, Row, Col } from "react-bootstrap";
 import { FaHome } from "react-icons/fa";
 import { Link, useParams } from "react-router-dom";
 import BreadcrumbComponent from "../../components/breadcrumb-component/BreadcrumbComponent";
 import TitleComponent from "../../components/title-component/TitleComponent";
-import { getCoeData, getCoeUrl } from "../../services/apiService";
+import { getCoeDetail, getCoeDetailUrl } from "../../services/apiService";
+import { useApiData } from "../../hooks/useApiData";
 import { htmlToText } from "../../utils/htmlToText";
 import styles from "./centres_of_excellence.module.css";
-import CentreModelViewer from "./CentreModelViewer";
+import SkeletonComponent from "../../components/skeleton-component/SkeletonComponent";
+import PageHeaderComponent from "../../components/page-header-component/PageHeaderComponent";
 
 const breadcrumbItems = [
   { href: "/", icon: <FaHome /> },
@@ -15,93 +17,71 @@ const breadcrumbItems = [
   { label: "Details" },
 ];
 
-function getCentreImage(item) {
-  const image = item.image || item.thumnail;
-  if (typeof image !== "string" || !image) return "";
-  if (/^(https?:)?\/\//i.test(image) || image.startsWith("/")) return image;
-  return getCoeUrl(image);
-}
-
-function getIdentifier(item, index) {
-  return String(item.id ?? item.slug ?? item.name ?? `index-${index}`);
-}
-
 export default function CentreOfExcellenceDetailsPage() {
-  const { coeId } = useParams();
-  const [centre, setCentre] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const { id } = useParams();
+  const fetchCoeDetail = useCallback(() => getCoeDetail(id), [id]);
 
-  TitleComponent(centre?.name || centre?.title || "Centre of Excellence");
+  const {
+    data: coeDetailData,
+    loading,
+    error,
+  } = useApiData(fetchCoeDetail, {
+    initialData: null,
+    validate: (response) =>
+      response?.status === "success" &&
+      response.msg &&
+      typeof response.msg === "object",
+  });
 
-  useEffect(() => {
-    let active = true;
+  const title = coeDetailData?.name;
 
-    const fetchCentre = async () => {
-      try {
-        const response = await getCoeData();
-        const centres = Array.isArray(response?.msg) ? response.msg : [];
-        const matchedCentre = centres.find(
-          (item, index) => getIdentifier(item, index) === coeId,
-        );
+  TitleComponent(title);
 
-        if (active) {
-          if (matchedCentre) {
-            setCentre({
-              ...matchedCentre,
-              image: getCentreImage(matchedCentre),
-            });
-          } else {
-            setError("Centre of Excellence not found.");
-          }
-        }
-      } catch (fetchError) {
-        if (active) {
-          setError(
-            fetchError instanceof Error
-              ? fetchError.message
-              : "Unable to load Centre of Excellence details.",
-          );
-        }
-      } finally {
-        if (active) setLoading(false);
-      }
-    };
+  if (error) {
+    return <div role="alert">{error}</div>;
+  }
 
-    fetchCentre();
-    return () => {
-      active = false;
-    };
-  }, [coeId]);
-
-  const title = centre?.name || centre?.title || "Centre of Excellence";
-  const description =
-    centre?.body || centre?.description || centre?.summary || "";
+  if (loading) {
+    return (
+      <div className={`banner-wrapper ${styles["banner-section-styles"]}`}>
+        <SkeletonComponent
+          variant="rect"
+          height="100vh"
+          className={styles.coeSkeleton}
+        />
+      </div>
+    );
+  }
 
   return (
-    <div className={styles.coeDetailsPage}>
-      <Container className={styles.pageWrapperStyle}>
-        <div className={styles.coeBreadcrumb}>
-          <BreadcrumbComponent items={breadcrumbItems} />
+    <Container className={styles.pageWrapperStyle}>
+      <div className={styles.coeBreadcrumb}>
+        <BreadcrumbComponent items={breadcrumbItems} />
+      </div>
+      {coeDetailData ? (
+        <div className="coe-detail-content">
+          <Row>
+            <Col md={12} lg={6}>
+              <PageHeaderComponent title={coeDetailData.heading} />
+            </Col>
+            <Col md={12} lg={6}>
+              {coeDetailData.page_image && (
+                <img
+                  src={getCoeDetailUrl(coeDetailData.page_image)}
+                  alt={coeDetailData.name || "Centre of Excellence"}
+                  className="img-fluid"
+                />
+              )}
+            </Col>
+          </Row>
+          {coeDetailData.body && (
+            <p>{htmlToText(String(coeDetailData.body))}</p>
+          )}
+          <Link to="/centres_of_excellence">Back to all Centres</Link>
         </div>
-        {loading ? (
-          <p role="status">Loading Centre of Excellence details...</p>
-        ) : error ? (
-          <div role="alert">
-            <p>{error}</p>
-            <Link to="/centres_of_excellence">Back to all Centres</Link>
-          </div>
-        ) : (
-          <article className={styles.coeDetailsCard}>
-            <div className={styles.coeDetailsContent}>
-              <h1>{title}</h1>
-              {description && <p>{htmlToText(String(description))}</p>}
-              <Link to="/centres_of_excellence">Back to all Centres</Link>
-            </div>
-            <CentreModelViewer title={title} image={centre.image} />
-          </article>
-        )}
-      </Container>
-    </div>
+      ) : (
+        <p role="alert">Centre of Excellence not found.</p>
+      )}
+    </Container>
   );
 }

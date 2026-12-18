@@ -33,12 +33,10 @@ export async function apiFetch(path, options = {}) {
   return body;
 }
 
-
 // function to get organization info data.
 export function getOrganizationInfoData() {
   return apiFetch("");
 }
-
 
 // function to get banner data.
 export function getBannerData() {
@@ -61,10 +59,37 @@ export function getCoeData() {
 // coe base url.
 export const COE_URL = `${BASE_URL}coe/`
 
-// function to get banner file URL
+// function to get coe file URL
 export function getCoeUrl(filename) {
   return `${COE_URL}${filename}`;
 }
+
+// function to get coe details.
+export function getCoeDetail(id) {
+  const numericId = Number(id);
+  return apiFetch("coeinfo", {
+    method: "POST",
+    headers: {
+      "Content-Type": "text/plain",
+    },
+    body: JSON.stringify({
+      id: Number.isNaN(numericId) ? id : numericId,
+    }),
+  });
+}
+
+// coe detail image base url.
+export const COE_DETAIL_URL = `${BASE_URL}coe/`
+
+// function to get coe detail image.
+export function getCoeDetailUrl(filename) {
+  return `${COE_DETAIL_URL}${filename}`;
+}
+
+// function to get coe summary.
+//export function getCoeSummary(id) {
+//  const numericId = 
+//}
 
 // function to get service data.
 export function getServiceData() {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import TitleComponent from "../../components/title-component/TitleComponent";
 import BreadcrumbComponent from "../../components/breadcrumb-component/BreadcrumbComponent";
 import SearchComponent from "../../components/search-component/SearchComponent";
@@ -8,14 +8,9 @@ import styles from "./centres_of_excellence.module.css";
 import SectionHeaderComponent from "../../components/section-header-component/SectionHeaderComponent";
 import CardComponent from "../../components/card-component/CardComponent";
 import { getCoeData, getCoeUrl } from "../../services/apiService";
+import { useApiData } from "../../hooks/useApiData";
 import { htmlToText } from "../../utils/htmlToText";
-
-function getCentreImage(item) {
-  const image = item.image || item.thumnail;
-  if (typeof image !== "string" || !image) return "";
-  if (/^(https?:)?\/\//i.test(image) || image.startsWith("/")) return image;
-  return getCoeUrl(image);
-}
+import SkeletonComponent from "../../components/skeleton-component/SkeletonComponent";
 
 const breadcrumbItems = [
   { href: "/", icon: <FaHome /> },
@@ -24,45 +19,50 @@ const breadcrumbItems = [
 
 export default function CentresOfExcellencePage() {
   TitleComponent("Centres of Excellence");
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const [ceoData, setCeoData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const {
+    data: coeData,
+    loading,
+    error,
+  } = useApiData(getCoeData, {
+    initialData: [],
+    validate: (response) =>
+      response?.status === "success" && Array.isArray(response.msg),
+  });
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const data = await getCoeData();
-        setCeoData(
-          Array.isArray(data?.msg)
-            ? data.msg.map((item) => ({
-                ...item,
-                image: getCentreImage(item),
-              }))
-            : [],
-        );
-      } catch (fetchError) {
-        setError(
-          fetchError instanceof Error
-            ? fetchError.message
-            : "Unable to load Centres of Excellence.",
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
+  if (error) {
+    return <div role="alert">{error}</div>;
+  }
 
-    fetchData();
-  }, []);
+  if (loading) {
+    return (
+      <div className={`banner-wrapper ${styles["banner-section-styles"]}`}>
+        <SkeletonComponent
+          variant="rect"
+          height="100vh"
+          className={styles.coeSkeleton}
+        />
+      </div>
+    );
+  }
+
+  const filteredCentres = coeData.filter((item) => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return true;
+
+    const searchableText = [item.name, item.heading]
+      .filter(Boolean)
+      .map((value) => htmlToText(String(value)).toLowerCase())
+      .join(" ");
+
+    return searchableText.includes(query);
+  });
 
   return (
-    <Container
-      className={styles.pageWrapperStyle}
-    >
+    <Container className={styles.pageWrapperStyle}>
       <div className="centres-of-excellence-header">
         <div className="mb-3">
-          {/* breadcrumb section */}
           <BreadcrumbComponent items={breadcrumbItems} />
         </div>
         <div className={`header-wrapper mb-3 ${styles["headerWrapperStyle"]}`}>
@@ -76,44 +76,31 @@ export default function CentresOfExcellencePage() {
         <div>
           <Row className="d-flex align-items-center">
             <Col lg={8}>
-              <SearchComponent placeholder="Search for Doctors, Specialities, Or Conditions" />
+              <SearchComponent
+                placeholder="Search for Centres of Excellence"
+                value={searchQuery}
+                onChange={(event) => setSearchQuery(event.target.value)}
+              />
             </Col>
           </Row>
         </div>
       </div>
-      <div className="centres-of-excellence-content my-4">
-        <div className={`coe_content_heading ${styles["contentHeadingStyle"]}`}>
+      <div className="centresof-excellence-content my-4">
+        <div className={`coe-content-heading ${styles["contentHeadingStyle"]}`}>
           <h5>Explore Our Centres of Excellence</h5>
         </div>
-        <div className="coe_content mt-4">
-          {loading ? (
-            <p role="status">Loading Centres of Excellence...</p>
-          ) : error ? (
-            <p role="alert">Unable to load Centres of Excellence: {error}</p>
-          ) : ceoData.length > 0 ? (
-            <div className={styles.coeGrid}>
-              {ceoData.map((item, index) => {
-                const title = item.name || item.title || "Centre of Excellence";
-                const identifier = item.id ?? item.slug ?? item.name ?? `index-${index}`;
-                const description =
-                  item.short_description || item.summary || item.body || "";
-
-                return (
-                  <CardComponent
-                    key={item.id || item.slug || `${title}-${index}`}
-                    className={styles.coeCard}
-                    image={item.image}
-                    showImagePlaceholder
-                    title={title}
-                    text={description ? htmlToText(String(description)) : ""}
-                    link={`/centres_of_excellence/${encodeURIComponent(identifier)}`}
-                  />
-                );
-              })}
-            </div>
-          ) : (
-            <p>No Centres of Excellence are available.</p>
-          )}
+        <div className={`coe-content ${styles["coeGrid"]}`}>
+          {filteredCentres.map((item, index) => (
+            <CardComponent
+              key={index}
+              className={styles.coeCard}
+              image={getCoeUrl(item.thumnail)}
+              showImagePlaceholder
+              title={item.name}
+              text={item.body}
+              link={`/centres_of_excellence/${item.id}`}
+            />
+          ))}
         </div>
       </div>
     </Container>
